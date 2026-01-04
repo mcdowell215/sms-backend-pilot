@@ -29,13 +29,15 @@ app = FastAPI(title="SMS API", version="1.0.0-pilot")
 
 # CORS: allow your dashboard to call the API
 origins = [o.strip() for o in settings.CORS_ORIGINS.split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins or ["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["Authorization", "Content-Type", "X-Request-Id", "X-Device-Token"],
+    allow_origins=origins,          # must be explicit
+    allow_credentials=False,        # IMPORTANT for Bearer auth
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["*"],            # easiest; or keep your explicit list
 )
+
 
 # ---- WebSocket broadcast (bonus) ----
 clients: set[WebSocket] = set()
